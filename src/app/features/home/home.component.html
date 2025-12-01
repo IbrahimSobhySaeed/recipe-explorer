@@ -1,0 +1,48 @@
+<div class="home-container">
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">{{ translationService.translate('home.welcome') }}</h1>
+            <p class="hero-subtitle">{{ translationService.translate('home.subtitle') }}</p>
+            <div class="hero-actions">
+                <a routerLink="/search" class="btn btn-primary">
+                    {{ translationService.translate('nav.search') }}
+                </a>
+                <a routerLink="/random" class="btn btn-secondary">
+                    {{ translationService.translate('nav.random') }}
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card card">
+                    <h3>{{ translationService.translate('nav.search') }}</h3>
+                    <p>Search for meals by name or browse by letter</p>
+                    <a routerLink="/search" class="btn btn-outline">Explore</a>
+                </div>
+                <div class="feature-card card">
+                    <h3>{{ translationService.translate('nav.categories') }}</h3>
+                    <p>Browse meals by categories</p>
+                    <a routerLink="/categories" class="btn btn-outline">Explore</a>
+                </div>
+                <div class="feature-card card">
+                    <h3>{{ translationService.translate('nav.random') }}</h3>
+                    <p>Discover random meals from around the world</p>
+                    <a routerLink="/random" class="btn btn-outline">Explore</a>
+                </div>
+                <div class="feature-card card">
+                    <h3>{{ translationService.translate('nav.ingredients') }}</h3>
+                    <p>Find meals by ingredients</p>
+                    <a routerLink="/ingredients" class="btn btn-outline">Explore</a>
+                </div>
+                <div class="feature-card card">
+                    <h3>{{ translationService.translate('nav.areas') }}</h3>
+                    <p>Explore meals by geographical areas</p>
+                    <a routerLink="/areas" class="btn btn-outline">Explore</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,27 @@
+<div class="container">
+    <div class="page-header">
+        <a routerLink="/ingredients" class="btn btn-outline">{{ translationService.translate("back") }}</a>
+        <h1>{{ ingredient }}</h1>
+        <img [src]="'https://www.themealdb.com/images/ingredients/' + ingredient + '.png'" [alt]="ingredient"
+            class="ingredient-header-image"
+            (error)="$event.target.src = 'https://via.placeholder.com/200?text=' + ingredient" />
+    </div>
+
+    @if (themealdbService.loading()) {
+    <div class="loading">{{ translationService.translate("loading") }}</div>
+    }
+
+    @if (!themealdbService.loading() && themealdbService.hasMeals()) {
+    <div class="grid">
+        @for (meal of themealdbService.meals(); track meal.idMeal) {
+        <app-meal-card [meal]="meal"></app-meal-card>
+        }
+    </div>
+    }
+
+    @if (!themealdbService.loading() && !themealdbService.hasMeals()) {
+    <div class="error">
+        {{ translationService.translate("error.noResults") }}
+    </div>
+    }
+</div>

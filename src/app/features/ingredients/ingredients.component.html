@@ -1,0 +1,16 @@
+<div class="container">
+    <h1 class="page-title">
+        {{ translationService.translate("ingredients.title") }}
+    </h1>
+
+    <div class="ingredients-grid">
+        @for (ingredient of themealdbService.ingredients(); track ingredient.idIngredient) {
+        <div class="ingredient-card card" [routerLink]="['/ingredient', ingredient.strIngredient]">
+            <h3>{{ ingredient.strIngredient }}</h3>
+            <img [src]="'https://www.themealdb.com/images/ingredients/' + ingredient.strIngredient + '.png'"
+                [alt]="ingredient.strIngredient" class="ingredient-image"
+                (error)="$event.target.src = 'https://via.placeholder.com/200?text=' + ingredient.strIngredient" />
+        </div>
+        }
+    </div>
+</div>

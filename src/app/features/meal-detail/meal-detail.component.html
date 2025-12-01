@@ -1,0 +1,55 @@
+<div class="container">
+    <div class="page-header">
+        <a routerLink="/" class="btn btn-outline">{{ translationService.translate("back") }}</a>
+    </div>
+
+    @if (themealdbService.loading()) {
+    <div class="loading">{{ translationService.translate("loading") }}</div>
+    }
+
+    @if (!themealdbService.loading() && themealdbService.selectedMeal(); as meal) {
+    <div class="meal-detail">
+        <div class="meal-detail-header">
+            <img [src]="meal.strMealThumb" [alt]="meal.strMeal" class="meal-image-large" />
+            <div class="meal-info-header">
+                <h1>{{ meal.strMeal }}</h1>
+                <div class="meal-badges">
+                    <span class="badge">{{ meal.strCategory }}</span>
+                    <span class="badge">{{ meal.strArea }}</span>
+                    @if (meal.strTags) {
+                    @for (tag of meal.strTags.split(','); track tag) {
+                    <span class="badge">{{ tag }}</span>
+                    }
+                    }
+                </div>
+                @if (meal.strYoutube) {
+                <a [href]="meal.strYoutube" target="_blank" class="btn btn-primary">
+                    Watch on YouTube
+                </a>
+                }
+            </div>
+        </div>
+
+        <div class="meal-detail-content">
+            <div class="meal-section">
+                <h2>{{ translationService.translate("meal.ingredients") }}</h2>
+                <ul class="ingredients-list">
+                    @for (item of getIngredients(meal); track item.ingredient) {
+                    <li>
+                        <strong>{{ item.ingredient }}</strong>
+                        @if (item.measure) {
+                        <span class="measure">- {{ item.measure }}</span>
+                        }
+                    </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="meal-section">
+                <h2>{{ translationService.translate("meal.instructions") }}</h2>
+                <div class="instructions" [innerHTML]="formatInstructions(meal.strInstructions)"></div>
+            </div>
+        </div>
+    </div>
+    }
+</div>

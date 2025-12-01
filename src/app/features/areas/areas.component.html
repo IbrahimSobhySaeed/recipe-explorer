@@ -1,0 +1,14 @@
+<div class="container">
+    <h1 class="page-title">
+        {{ translationService.translate("areas.title") }}
+    </h1>
+
+    <div class="areas-grid">
+        @for (area of themealdbService.areas(); track area.strArea) {
+        <div class="area-card card" [routerLink]="['/area', area.strArea]">
+            <h3>{{ area.strArea }}</h3>
+            <span class="area-flag">{{ getFlagEmoji(area.strArea) }}</span>
+        </div>
+        }
+    </div>
+</div>

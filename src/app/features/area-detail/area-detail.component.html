@@ -1,0 +1,24 @@
+<div class="container">
+    <div class="page-header">
+        <a routerLink="/areas" class="btn btn-outline">{{ translationService.translate("back") }}</a>
+        <h1>{{ area }}</h1>
+    </div>
+
+    @if (themealdbService.loading()) {
+    <div class="loading">{{ translationService.translate("loading") }}</div>
+    }
+
+    @if (!themealdbService.loading() && themealdbService.hasMeals()) {
+    <div class="grid">
+        @for (meal of themealdbService.meals(); track meal.idMeal) {
+        <app-meal-card [meal]="meal"></app-meal-card>
+        }
+    </div>
+    }
+
+    @if (!themealdbService.loading() && !themealdbService.hasMeals()) {
+    <div class="error">
+        {{ translationService.translate("error.noResults") }}
+    </div>
+    }
+</div>

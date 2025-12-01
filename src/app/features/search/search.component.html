@@ -1,0 +1,51 @@
+<div class="container">
+    <div class="search-header">
+        <h1>{{ translationService.translate('nav.search') }}</h1>
+        <div class="search-tabs">
+            <button (click)="searchMode = 'name'" [class.active]="searchMode === 'name'" class="tab-btn">
+                {{ translationService.translate('search.placeholder') }}
+            </button>
+            <button (click)="searchMode = 'letter'" [class.active]="searchMode === 'letter'" class="tab-btn">
+                {{ translationService.translate('search.byLetter') }}
+            </button>
+        </div>
+    </div>
+
+    <div class="search-form">
+        @if (searchMode === 'name') {
+        <div class="input-group">
+            <input type="text" [(ngModel)]="searchTerm" (keyup.enter)="searchByName()"
+                [placeholder]="translationService.translate('search.placeholder')" class="search-input">
+            <button (click)="searchByName()" class="btn btn-primary">
+                {{ translationService.translate('search.button') }}
+            </button>
+        </div>
+        } @else {
+        <div class="letter-selector">
+            @for (letter of letters; track letter) {
+            <button (click)="searchByLetter(letter)" [class.active]="selectedLetter === letter" class="letter-btn">
+                {{ letter }}
+            </button>
+            }
+        </div>
+        }
+    </div>
+
+    @if (themealdbService.loading()) {
+    <div class="loading">{{ translationService.translate('loading') }}</div>
+    }
+
+    @if (!themealdbService.loading() && themealdbService.hasMeals()) {
+    <div class="grid">
+        @for (meal of themealdbService.meals(); track meal.idMeal) {
+        <app-meal-card [meal]="meal"></app-meal-card>
+        }
+    </div>
+    }
+
+    @if (!themealdbService.loading() && !themealdbService.hasMeals() && hasSearched) {
+    <div class="error">
+        {{ translationService.translate('error.noResults') }}
+    </div>
+    }
+</div>

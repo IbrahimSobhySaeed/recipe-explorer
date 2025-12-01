@@ -1,0 +1,41 @@
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <a routerLink="/" class="logo">
+                <h1>{{ translationService.translate('app.title') }}</h1>
+            </a>
+
+            <nav class="nav">
+                <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                    {{ translationService.translate('nav.home') }}
+                </a>
+                <a routerLink="/search" routerLinkActive="active">
+                    {{ translationService.translate('nav.search') }}
+                </a>
+                <a routerLink="/categories" routerLinkActive="active">
+                    {{ translationService.translate('nav.categories') }}
+                </a>
+                <a routerLink="/random" routerLinkActive="active">
+                    {{ translationService.translate('nav.random') }}
+                </a>
+                <a routerLink="/ingredients" routerLinkActive="active">
+                    {{ translationService.translate('nav.ingredients') }}
+                </a>
+                <a routerLink="/areas" routerLinkActive="active">
+                    {{ translationService.translate('nav.areas') }}
+                </a>
+            </nav>
+
+            <div class="language-switcher">
+                <button (click)="switchLanguage('en')" [class.active]="translationService.getCurrentLanguage() === 'en'"
+                    class="lang-btn">
+                    EN
+                </button>
+                <button (click)="switchLanguage('ar')" [class.active]="translationService.getCurrentLanguage() === 'ar'"
+                    class="lang-btn">
+                    AR
+                </button>
+            </div>
+        </div>
+    </div>
+</header>

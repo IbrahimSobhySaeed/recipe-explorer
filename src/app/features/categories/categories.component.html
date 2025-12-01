@@ -1,0 +1,17 @@
+<div class="container">
+    <h1 class="page-title">{{ translationService.translate('categories.title') }}</h1>
+
+    @if (themealdbService.loading()) {
+    <div class="loading">{{ translationService.translate('loading') }}</div>
+    }
+
+    <div class="categories-grid">
+        @for (category of themealdbService.categories(); track category.idCategory) {
+        <div class="category-card card" [routerLink]="['/category', category.strCategory]">
+            <img [src]="category.strCategoryThumb" [alt]="category.strCategory" class="category-image">
+            <h3 class="category-name">{{ category.strCategory }}</h3>
+            <p class="category-description">{{ category.strCategoryDescription }}</p>
+        </div>
+        }
+    </div>
+</div>

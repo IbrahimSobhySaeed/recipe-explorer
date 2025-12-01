@@ -1,0 +1,15 @@
+<div class="app-container" [dir]="translationService.isRtl() ? 'rtl' : 'ltr'">
+    <app-header></app-header>
+    <main class="main-content">
+        @if (errorService.error(); as error) {
+        <div class="error">
+            {{ error }}
+            <button (click)="errorService.clearError()" class="btn btn-outline" style="margin-top: 10px;">
+                {{ translationService.translate('back') }}
+            </button>
+        </div>
+        }
+        <router-outlet></router-outlet>
+    </main>
+    <app-footer></app-footer>
+</div>

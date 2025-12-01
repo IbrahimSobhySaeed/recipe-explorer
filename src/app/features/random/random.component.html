@@ -1,0 +1,18 @@
+<div class="container">
+    <div class="random-header">
+        <h1>{{ translationService.translate("random.title") }}</h1>
+        <button (click)="getRandomMeal()" class="btn btn-primary" [disabled]="themealdbService.loading()">
+            {{ translationService.translate("random.new") }}
+        </button>
+    </div>
+
+    @if (themealdbService.loading()) {
+    <div class="loading">{{ translationService.translate("loading") }}</div>
+    }
+
+    @if (!themealdbService.loading() && themealdbService.selectedMeal(); as meal) {
+    <div class="random-meal">
+        <app-meal-card [meal]="meal"></app-meal-card>
+    </div>
+    }
+</div>

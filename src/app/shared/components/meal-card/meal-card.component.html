@@ -1,0 +1,16 @@
+<div class="meal-card card">
+  <div class="meal-image">
+    <img [src]="meal.strMealThumb" [alt]="meal.strMeal" loading="lazy">
+  </div>
+  <div class="meal-info">
+    <h3 class="meal-title">{{ meal.strMeal }}</h3>
+    <div class="meal-meta">
+      <span class="badge">{{ meal.strCategory }}</span>
+      <span class="badge">{{ meal.strArea }}</span>
+    </div>
+    <a [routerLink]="['/meal', meal.idMeal]" class="btn btn-primary">
+      View Details
+    </a>
+  </div>
+</div>
+
