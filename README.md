@@ -80,7 +80,4 @@ Click the EN/AR buttons in the header to switch between English and Arabic. The 
 - SCSS
 - TheMealDB API
 
-## API Information
-
-This app uses TheMealDB API (https://www.themealdb.com/api.php) with the test API key "1". For production use, you'll need to become a supporter to get a production API key.
 
